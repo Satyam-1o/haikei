@@ -11,7 +11,7 @@ export default function Navbar() {
           >
             Haikei 背景
           </a>
-          <div className="flex items-center gap-7 text-lg font-bold text-black max-md:text-[15px]">
+          <div className="flex items-center gap-7 max-md:gap-3 text-lg font-bold text-black max-md:text-[15px]">
             <Link to="/" className="hover:text-red-600 transition">
               Home
             </Link>
