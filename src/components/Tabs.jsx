@@ -8,10 +8,10 @@ export default function Tabs() {
     <div className="relative flex bg-gray-100 rounded-full p-1 w-fit">
       {/* Sliding background pill */}
       <span
-        className="absolute top-1 bottom-1 left-1 w-60 max-md:w-30 bg-red-500 rounded-full transition-transform duration-300"
+        className="absolute top-1 bottom-1 left-1 w-60 max-md:w-28 bg-red-500 rounded-full transition-transform duration-300"
         style={{
           transform: `translateX(${
-            active * (window.innerWidth < 768 ? 93 : 190)
+            active * (window.innerWidth < 768 ? 100 : 190)
           }px)`,
         }}
       ></span>
