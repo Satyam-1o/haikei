@@ -24,7 +24,7 @@ return (
     {/* Masonry style */}
     <div className="columns-4 max-md:columns-2 gap-2 p-4 max-md:p-0">
       {wallpapers.slice(0, visible).map((wp) => (
-        <Link key={wp.id} to={`/mobileWallpaper/${wp.id}`} target="_blank">
+        <Link key={wp.id} to={`/mobileWallpaper/${wp.id}`}>
           <img
             src={wp.thumbnailUrl}
             alt={wp.title}
