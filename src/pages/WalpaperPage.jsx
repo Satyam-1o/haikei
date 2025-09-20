@@ -52,9 +52,7 @@ export default function WallpaperPage() {
           {wallpaper.title}
         </h1>
         <p className="m-4 text-black border-2 p-1">
-          {wallpaper.description} Lorem ipsum dolor sit amet consectetur
-          adipisicing elit. Cupiditate voluptas quod optio quia numquam minima
-          sunt minus est eaque rerum.
+          {wallpaper.description}
         </p>
         <div>
           <button
