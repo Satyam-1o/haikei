@@ -4,7 +4,7 @@ import { db } from "./firebase";
 import { doc, getDoc } from "firebase/firestore";
 import Loading from "../components/Loading";
 
-export default function WallpaperPage() {
+export default function DesktopWallpaperPage() {
   const { id } = useParams();
   const [wallpaper, setWallpaper] = useState(null);
 
@@ -37,14 +37,14 @@ export default function WallpaperPage() {
 
   return (
     <div className="flex gap-5 mt-5 max-md:flex-col">
-      <div>
+      <div className="flex-4">
         <img
           src={wallpaper.imageUrl}
           alt={wallpaper.title}
-          className="mx-auto max-w-[1000px] max-md:w-full"
+          className="max-md:w-full"
         />
       </div>
-      <div className="flex flex-col w-full bg-gray-50 items-center">
+      <div className="flex-1 flex flex-col bg-gray-50 items-center">
         <h1
           className="text-4xl text-red-500 font-bold my-2 uppercase border-2 p-1 text-center"
           style={{ fontFamily: "poppins" }}

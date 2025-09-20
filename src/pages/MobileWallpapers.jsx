@@ -1,0 +1,49 @@
+import { useEffect, useState } from "react";
+import { db } from "./firebase";
+import { collection, getDocs } from "firebase/firestore";
+import { Link } from "react-router";
+import Loading from "../components/Loading";
+
+export default function MobileWallpapers() {
+  const [wallpapers, setWallpapers] = useState([]);
+  const [visible, setVisible] = useState(10);
+
+  useEffect(() => {
+    const fetchWallpapers = async () => {
+      const snapshot = await getDocs(collection(db, "mobileWallpaperData"));
+      const items = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      setWallpapers(items);
+    };
+    fetchWallpapers();
+  }, []);
+
+  if (wallpapers.length === 0) return <Loading />;
+
+return (
+  <div>
+    {/* Masonry style */}
+    <div className="columns-4 max-md:columns-2 gap-2 p-4">
+      {wallpapers.slice(0, visible).map((wp) => (
+        <Link key={wp.id} to={`/mobileWallpaper/${wp.id}`} target="_blank">
+          <img
+            src={wp.thumbnailUrl}
+            alt={wp.title}
+            className="mb-2 w-full rounded-lg border border-gray-200 transition-transform duration-200 hover:scale-102"
+          />
+        </Link>
+      ))}
+    </div>
+
+    {visible < wallpapers.length && (
+      <div className="flex justify-center mt-6">
+        <button
+          onClick={() => setVisible((prev) => prev + 10)}
+          className="px-6 py-2 bg-black font-bold text-white rounded-full hover:bg-red-500 transition"
+        >
+          Load More
+        </button>
+      </div>
+    )}
+  </div>
+);
+}

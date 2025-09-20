@@ -1,8 +1,14 @@
-import Wallpapers from "./Wallpapers";
+import { useState } from "react";
+import Tabs from "../components/Tabs";
+import DesktopWallpapers from "./DesktopWallpapers"; // Desktop
+import MobileWallpapers from "./MobileWallpapers"; // Mobile
 
 export default function Landing() {
+  const [activeTab, setActiveTab] = useState(0); // 0 = Desktop (default), 1 = Mobile
+
   return (
     <div>
+      {/* Hero Section */}
       <div className="h-full w-full mt-5 flex flex-col items-center justify-center text-center">
         <p
           className="text-[80px] font-bold max-md:text-[30px]"
@@ -21,7 +27,16 @@ export default function Landing() {
           incredible looking desktops.
         </p>
       </div>
-      <Wallpapers />
+
+      {/* Tabs */}
+      <div className="flex justify-center items-center m-10 max-md:m-5">
+        <Tabs activeTab={activeTab} setActiveTab={setActiveTab} />
+      </div>
+
+      {/* Conditional Wallpapers */}
+      <div>
+        {activeTab === 0 ? <DesktopWallpapers /> : <MobileWallpapers />}
+      </div>
     </div>
   );
 }

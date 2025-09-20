@@ -1,9 +1,13 @@
 import { createBrowserRouter } from "react-router";
 import App from "./App.jsx";
 import Landing from "./pages/Landing.jsx";
+import DesktopWallpapers from "./pages/DesktopWallpapers.jsx";
+import MobileWallpapers from "./pages/MobileWallpapers.jsx";
+import DesktopWallpaperPage from "./pages/DesktopWalpaperPage.jsx";
+import MobileWallpaperPage from "./pages/MobileWallpaperPage.jsx";
+import UploadDesktop from "./pages/UploadDesktop.jsx";
+import UploadMobile from "./pages/UploadMobile.jsx";
 import Wallpapers from "./pages/Wallpapers.jsx";
-import WallpaperPage from "./pages/WalpaperPage.jsx";
-import Upload from "./pages/Upload.jsx";
 
 const router = createBrowserRouter([
   {
@@ -11,13 +15,20 @@ const router = createBrowserRouter([
     Component: App,
     children: [
       { index: true, Component: Landing }, // "/" → Landing page
-      { path: "wallpapers", Component: Wallpapers }, // "/wallpapers"
-      { path: "wallpaper/:id", Component: WallpaperPage }, // "/wallpaper/1"
+      { path: "desktop-wallpapers", Component: DesktopWallpapers }, // "/desktop-wallpapers"
+      { path: "mobile-wallpapers", Component: MobileWallpapers }, // "/mobile-wallpapers"
+      { path: "desktopWallpaper/:id", Component: DesktopWallpaperPage },
+      { path: "mobileWallpaper/:id", Component: MobileWallpaperPage },
+      { path: "wallpapers", Component: Wallpapers} // "/wallpaper/:id"
     ],
   },
   {
     path: "azywxy",
-    Component: Upload,
+    Component: UploadDesktop,
+  },
+  {
+    path: "azywx",
+    Component: UploadMobile,
   },
 ]);
 
