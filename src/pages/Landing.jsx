@@ -1,10 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Tabs from "../components/Tabs";
 import DesktopWallpapers from "./DesktopWallpapers"; // Desktop
 import MobileWallpapers from "./MobileWallpapers"; // Mobile
 
 export default function Landing() {
   const [activeTab, setActiveTab] = useState(0); // 0 = Desktop (default), 1 = Mobile
+
+    useEffect(() => {
+    if (window.innerWidth < 768) {
+      setActiveTab(1); // Mobile
+    } else {
+      setActiveTab(0); // Desktop
+    }
+  }, []);
 
   return (
     <div>
