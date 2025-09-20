@@ -16,7 +16,7 @@ const router = createBrowserRouter([
     ],
   },
   {
-    path: "upload",
+    path: "azywxy",
     Component: Upload,
   },
 ]);
