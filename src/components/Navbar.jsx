@@ -15,7 +15,7 @@ export default function Navbar() {
           <div className="flex items-center gap-7 text-lg font-bold text-black dark:text-gray-500 max-md:text-[15px]">
 
           <DarkModeButtons />
-            <Link to="/" className="hover:text-red-600 transition">
+            <Link to="/" className="hover:text-red-600 transition max-md:hidden">
               Home
             </Link>
             <Link to="/wallpapers" className="hover:text-red-600 transition">
