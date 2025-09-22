@@ -6,7 +6,7 @@ import Footer from "./components/Footer";
 export default function App() {
   return (
     <>
-    <div className="h-full w-full mx-auto max-w-[80rem] p-6 pt-3">
+    <div className="h-full w-full mx-auto max-w-[80rem] p-6 max-md:p-2 pt-3">
       <Navbar />
       <Outlet />
     </div>
