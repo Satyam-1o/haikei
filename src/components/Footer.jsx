@@ -12,7 +12,7 @@ export default function Footer() {
           Socials
         </div>
         <a>Instagram</a>
-        <a>Twitter</a>
+        <a href="https://x.com/satyam_o_" target="_blank">Twitter</a>
         <a href="https://github.com/Satyam-1o">Github</a>
       </div>
       <div className="flex-1 flex flex-col gap-1">
