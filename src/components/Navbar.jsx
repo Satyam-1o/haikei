@@ -4,7 +4,7 @@ import DarkModeButtons from "../DarkModeToggle";
 export default function Navbar() {
   return (
     <div>
-      <header className="w-full pt-2 pb-5">
+      <header className="w-full pt-2 pb-5 px-1">
         <nav className="w-full flex items-center justify-between">
           <a
             className="font-bold hover:text-black transition uppercase text-red-500 text-lg tracking-widest border-3 p-1"
