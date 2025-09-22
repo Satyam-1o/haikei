@@ -26,6 +26,7 @@ export default function DesktopWallpapers() {
         {wallpapers.slice(0, visible).map((wp) => (
           <Link key={wp.id} to={`/desktopWallpaper/${wp.id}`}>
             <img
+              loading="lazy"
               src={wp.thumbnailUrl}
               alt={wp.title}
               className="mb-2 w-full rounded-lg border border-gray-200 transition-transform duration-200 hover:scale-102"

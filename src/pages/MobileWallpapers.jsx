@@ -19,31 +19,32 @@ export default function MobileWallpapers() {
 
   if (wallpapers.length === 0) return <Loading />;
 
-return (
-  <div>
-    {/* Masonry style */}
-    <div className="columns-4 max-md:columns-2 gap-2 max-md:p-0">
-      {wallpapers.slice(0, visible).map((wp) => (
-        <Link key={wp.id} to={`/mobileWallpaper/${wp.id}`}>
-          <img
-            src={wp.thumbnailUrl}
-            alt={wp.title}
-            className="mb-2 w-full rounded-lg border border-gray-200 transition-transform duration-200 hover:scale-102"
-          />
-        </Link>
-      ))}
-    </div>
-
-    {visible < wallpapers.length && (
-      <div className="flex justify-center mt-6">
-        <button
-          onClick={() => setVisible((prev) => prev + 10)}
-          className="px-6 py-2 bg-black font-bold text-white rounded-full hover:bg-red-500 transition"
-        >
-          Load More
-        </button>
+  return (
+    <div>
+      {/* Masonry style */}
+      <div className="columns-4 max-md:columns-2 gap-2 max-md:p-0">
+        {wallpapers.slice(0, visible).map((wp) => (
+          <Link key={wp.id} to={`/mobileWallpaper/${wp.id}`}>
+            <img
+              loading="lazy"
+              src={wp.thumbnailUrl}
+              alt={wp.title}
+              className="mb-2 w-full rounded-lg border border-gray-200 transition-transform duration-200 hover:scale-102"
+            />
+          </Link>
+        ))}
       </div>
-    )}
-  </div>
-);
+
+      {visible < wallpapers.length && (
+        <div className="flex justify-center mt-6">
+          <button
+            onClick={() => setVisible((prev) => prev + 10)}
+            className="px-6 py-2 bg-black font-bold text-white rounded-full hover:bg-red-500 transition"
+          >
+            Load More
+          </button>
+        </div>
+      )}
+    </div>
+  );
 }
