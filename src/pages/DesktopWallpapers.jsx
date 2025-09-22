@@ -22,7 +22,7 @@ export default function DesktopWallpapers() {
   return (
     <div>
       {/* Pinterest-like masonry layout */}
-      <div className="columns-2 max-md:columns-1 gap-2 p-4 max-md:p-2">
+      <div className="columns-2 max-md:columns-1 gap-2 max-md:p-2">
         {wallpapers.slice(0, visible).map((wp) => (
           <Link key={wp.id} to={`/desktopWallpaper/${wp.id}`}>
             <img

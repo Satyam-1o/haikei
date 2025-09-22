@@ -22,7 +22,7 @@ export default function MobileWallpapers() {
 return (
   <div>
     {/* Masonry style */}
-    <div className="columns-4 max-md:columns-2 gap-2 p-4 max-md:p-0">
+    <div className="columns-4 max-md:columns-2 gap-2 max-md:p-0">
       {wallpapers.slice(0, visible).map((wp) => (
         <Link key={wp.id} to={`/mobileWallpaper/${wp.id}`}>
           <img
