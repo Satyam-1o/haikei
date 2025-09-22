@@ -6,7 +6,7 @@ import Loading from "../components/Loading";
 
 export default function MobileWallpapers() {
   const [wallpapers, setWallpapers] = useState([]);
-  const [visible, setVisible] = useState(10);
+  const [visible, setVisible] = useState(20);
 
   useEffect(() => {
     const fetchWallpapers = async () => {
@@ -38,7 +38,7 @@ export default function MobileWallpapers() {
       {visible < wallpapers.length && (
         <div className="flex justify-center mt-6">
           <button
-            onClick={() => setVisible((prev) => prev + 10)}
+            onClick={() => setVisible((prev) => prev + 20)}
             className="px-6 py-2 bg-black font-bold text-white rounded-full hover:bg-red-500 transition"
           >
             Load More
