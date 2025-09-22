@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import DarkModeButtons from "../DarkModeToggle";
 
 export default function Navbar() {
   return (
@@ -11,7 +12,9 @@ export default function Navbar() {
           >
             Haikei 背景
           </a>
-          <div className="flex items-center gap-7 text-lg font-bold text-black max-md:text-[15px]">
+          <div className="flex items-center gap-7 text-lg font-bold text-black dark:text-gray-500 max-md:text-[15px]">
+
+          <DarkModeButtons />
             <Link to="/" className="hover:text-red-600 transition">
               Home
             </Link>

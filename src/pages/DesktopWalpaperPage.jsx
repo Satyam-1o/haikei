@@ -44,7 +44,7 @@ export default function DesktopWallpaperPage() {
           className="max-md:w-full"
         />
       </div>
-      <div className="flex-1 flex flex-col bg-gray-50 items-center">
+      <div className="flex-1 flex flex-col bg-gray-50 dark:bg-[#0C0F11] items-center">
         <h1
           className="text-4xl text-red-500 font-bold my-2 uppercase border-2 p-1 text-center"
           style={{ fontFamily: "poppins" }}

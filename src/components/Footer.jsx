@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 export default function Footer() {
   return (
-    <div className="h-70 bg-black text-white p-10">
+    <div className="h-70 bg-black text-white dark:text-gray-500 p-10 ">
     <div className="flex flex-row-3">
       <div className="flex-1 flex flex-col gap-1">
         <div

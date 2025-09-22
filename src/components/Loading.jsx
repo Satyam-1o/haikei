@@ -6,7 +6,7 @@ export default function Loading() {
       <div className="w-16 h-16 border-5 border-red-500 border-t-transparent rounded-full animate-spin"></div>
 
       {/* Loading text */}
-      <p className="mt-4 text-black text-lg font-bold">Wallpapers Loading...</p>
+      <p className="mt-4 text-black dark:text-gray-500 text-lg font-bold">Wallpapers Loading...</p>
     </div>
   );
 }

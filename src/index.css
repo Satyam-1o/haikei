@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 html {
   scroll-behavior: smooth;
 }
@@ -7,6 +9,12 @@ body{
   background-color: #FFFFFF;
   font-family: roboto;
   background-image: radial-gradient(#111 1px, transparent 1px);
+  background-size: 100px 100px;
+}
+.dark body{
+  background-color: #0C0F11;
+  font-family: roboto;
+  background-image: radial-gradient(gray 1px, transparent 1px);
   background-size: 100px 100px;
 }
 

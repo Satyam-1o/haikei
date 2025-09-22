@@ -40,7 +40,7 @@ export default function DesktopWallpapers() {
               loading="lazy"
               src={wp.thumbnailUrl}
               alt={wp.title}
-              className="mb-2 w-full rounded-lg border border-gray-200 transition-transform duration-200 hover:scale-102"
+              className="mb-2 w-full rounded-lg transition-transform duration-200 hover:scale-102"
             />
           </Link>
         ))}
@@ -51,7 +51,7 @@ export default function DesktopWallpapers() {
         <div className="flex justify-center mt-6">
           <button
             onClick={() => setVisible((prev) => prev + 10)}
-            className="px-6 py-2 bg-black font-bold text-white rounded-full hover:bg-red-500 transition"
+            className="px-6 py-2 bg-black font-bold text-white dark:text-gray-500 rounded-full hover:bg-red-500 transition"
           >
             Load More
           </button>
