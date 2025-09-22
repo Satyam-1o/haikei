@@ -3,6 +3,7 @@ import { db } from "./firebase";
 import { collection, getDocs } from "firebase/firestore";
 import { Link } from "react-router";
 import Loading from "../components/Loading";
+import Masonry from "react-masonry-css";
 
 export default function MobileWallpapers() {
   const [wallpapers, setWallpapers] = useState([]);
@@ -17,12 +18,21 @@ export default function MobileWallpapers() {
     fetchWallpapers();
   }, []);
 
+  const breakpointColumnsObj = {
+    default: 4,
+    768: 2, // for max-md
+  };
+
   if (wallpapers.length === 0) return <Loading />;
 
   return (
     <div>
       {/* Masonry style */}
-      <div className="columns-4 max-md:columns-2 gap-2 max-md:p-0">
+      <Masonry
+        breakpointCols={breakpointColumnsObj}
+        className="flex w-auto gap-2"
+        columnClassName="bg-clip-padding"
+      >
         {wallpapers.slice(0, visible).map((wp) => (
           <Link key={wp.id} to={`/mobileWallpaper/${wp.id}`}>
             <img
@@ -33,7 +43,7 @@ export default function MobileWallpapers() {
             />
           </Link>
         ))}
-      </div>
+      </Masonry>
 
       {visible < wallpapers.length && (
         <div className="flex justify-center mt-6">

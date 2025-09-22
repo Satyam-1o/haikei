@@ -3,6 +3,8 @@ import { db } from "./firebase";
 import { collection, getDocs } from "firebase/firestore";
 import { Link } from "react-router";
 import Loading from "../components/Loading";
+import Masonry from "react-masonry-css";
+
 
 export default function DesktopWallpapers() {
   const [wallpapers, setWallpapers] = useState([]);
@@ -17,12 +19,21 @@ export default function DesktopWallpapers() {
     fetchWallpapers();
   }, []);
 
+   const breakpointColumnsObj = {
+    default: 2,
+    768: 1, // for max-md
+  };
+
   if (wallpapers.length === 0) return <Loading />;
 
   return (
     <div>
       {/* Pinterest-like masonry layout */}
-      <div className="columns-2 max-md:columns-1 gap-2 max-md:p-2">
+      <Masonry
+        breakpointCols={breakpointColumnsObj}
+        className="flex w-auto gap-2"
+        columnClassName="bg-clip-padding"
+      >
         {wallpapers.slice(0, visible).map((wp) => (
           <Link key={wp.id} to={`/desktopWallpaper/${wp.id}`}>
             <img
@@ -33,7 +44,7 @@ export default function DesktopWallpapers() {
             />
           </Link>
         ))}
-      </div>
+      </Masonry>
 
       {/* Load More button */}
       {visible < wallpapers.length && (
