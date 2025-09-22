@@ -40,7 +40,7 @@ export default function UploadMultiple() {
 
   return (
     <div className="p-10 max-w-2xl mx-auto flex flex-col gap-6 bg-white">
-      <h1 className="text-xl font-bold">Upload Multiple Wallpapers</h1>
+      <h1 className="text-xl font-bold">Upload Mobile Wallpapers</h1>
 
       {wallpapers.map((wp, index) => (
         <div key={index} className="border p-4 rounded flex flex-col gap-2">
