@@ -31,7 +31,7 @@ export default function DesktopWallpapers() {
       {/* Pinterest-like masonry layout */}
       <Masonry
         breakpointCols={breakpointColumnsObj}
-        className="flex w-auto gap-2"
+        className="flex w-auto gap-2 max-md:gap-1"
         columnClassName="bg-clip-padding"
       >
         {wallpapers.slice(0, visible).map((wp) => (

@@ -30,7 +30,7 @@ export default function MobileWallpapers() {
       {/* Masonry style */}
       <Masonry
         breakpointCols={breakpointColumnsObj}
-        className="flex w-auto gap-2"
+        className="flex w-auto gap-2 max-md:gap-1"
         columnClassName="bg-clip-padding"
       >
         {wallpapers.slice(0, visible).map((wp) => (
@@ -39,7 +39,7 @@ export default function MobileWallpapers() {
               loading="lazy"
               src={wp.thumbnailUrl}
               alt={wp.title}
-              className="mb-2 w-full rounded-lg border border-gray-200 transition-transform duration-200 hover:scale-102"
+              className="mb-2 w-full rounded-lg border border-gray-200 transition-transform duration-200 hover:scale-101"
             />
           </Link>
         ))}

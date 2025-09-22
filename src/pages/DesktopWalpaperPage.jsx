@@ -51,9 +51,6 @@ export default function DesktopWallpaperPage() {
         >
           {wallpaper.title}
         </h1>
-        <p className="m-4 text-black border-2 p-1">
-          {wallpaper.description}
-        </p>
         <div>
           <button
             onClick={handleDownload}
