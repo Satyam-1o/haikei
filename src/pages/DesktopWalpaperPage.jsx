@@ -46,12 +46,18 @@ export default function DesktopWallpaperPage() {
   };
 
   if (loading) return <Loading />;
-  if (!wallpaper) return <div className="text-center mt-10">Wallpaper not found</div>;
+  if (!wallpaper)
+    return <div className="text-center mt-10">Wallpaper not found</div>;
 
   return (
     <div className="flex gap-5 mt-5 max-md:flex-col">
       <div className="flex-4">
-        <img src={wallpaper.imageUrl} alt={wallpaper.title} className="max-md:w-full" />
+        <img
+          loading="lazy"
+          src={wallpaper.imageUrl}
+          alt={wallpaper.title}
+          className="max-md:w-full"
+        />
       </div>
       <div className="flex-1 flex flex-col bg-gray-50 dark:bg-[#0C0F11] items-center justify-center">
         <button

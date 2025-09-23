@@ -53,6 +53,7 @@ export default function MobileWallpaperPage() {
     <div className="flex gap-5 mt-7 max-md:flex-col">
       <div className="flex flex-3 justify-center items-center w-full">
         <img
+        loading="lazy"
           src={wallpaper.imageUrl}
           alt={wallpaper.title}
           className="max-md:w-full w-[400px]"
