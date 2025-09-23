@@ -7,33 +7,47 @@ import Loading from "../components/Loading";
 export default function MobileWallpaperPage() {
   const { id } = useParams();
   const [wallpaper, setWallpaper] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchWallpaper = async () => {
-      const docRef = doc(db, "mobileWallpaperData", id);
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        setWallpaper(docSnap.data());
+      setLoading(true);
+      try {
+        const docRef = doc(db, "mobileWallpaperData", id);
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+          setWallpaper(docSnap.data());
+        } else {
+          console.warn("Wallpaper not found");
+        }
+      } catch (err) {
+        console.error("Failed to fetch wallpaper:", err);
+      } finally {
+        setLoading(false);
       }
     };
     fetchWallpaper();
   }, [id]);
 
-  const handleDownload = () => {
-    fetch(wallpaper.imageUrl, { mode: "cors" })
-      .then((response) => response.blob())
-      .then((blob) => {
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = wallpaper.title;
-        a.click();
-        window.URL.revokeObjectURL(url);
-      })
-      .catch((err) => console.error("Download failed:", err));
+  const handleDownload = async () => {
+    if (!wallpaper?.imageUrl) return;
+    try {
+      const response = await fetch(wallpaper.imageUrl);
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = wallpaper.title || "wallpaper";
+      a.click();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("Download failed:", err);
+    }
   };
 
-  if (!wallpaper) return <Loading />;
+  if (loading) return <Loading />;
+  if (!wallpaper)
+    return <div className="text-center mt-10">Wallpaper not found</div>;
 
   return (
     <div className="flex gap-5 mt-7 max-md:flex-col">
@@ -41,30 +55,25 @@ export default function MobileWallpaperPage() {
         <img
           src={wallpaper.imageUrl}
           alt={wallpaper.title}
-          className=" max-md:w-full w-[400px]"
+          className="max-md:w-full w-[400px]"
         />
       </div>
       <div className="flex-1 flex flex-col bg-gray-50 dark:bg-[#0C0F11] items-center justify-center">
-
-        <div>
-          <button
-            onClick={handleDownload}
-            className="px-4 py-2 m-2 bg-red-500 text-white rounded hover:bg-red-600"
-          >
-            Download
+        <button
+          onClick={handleDownload}
+          className="px-4 py-2 m-2 bg-red-500 text-white rounded hover:bg-red-600"
+        >
+          Download
+        </button>
+        <a
+          href={wallpaper.imageUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <button className="px-4 py-2 m-2 bg-red-500 text-white rounded hover:bg-red-600">
+            Open Image
           </button>
-        </div>
-        <div>
-          <a
-            href={wallpaper.imageUrl}
-            download={wallpaper.title}
-            target="_blank"
-          >
-            <button className="px-4 py-2 m-2 bg-red-500 text-white rounded hover:bg-red-600">
-              Open Image
-            </button>
-          </a>
-        </div>
+        </a>
       </div>
     </div>
   );
