@@ -7,7 +7,14 @@ import { personalRouter } from "./routes/personal.js";
 
 export function createApp() {
   const app = express();
-  app.use(cors({ origin: env.clientOrigin }));
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (!origin || env.clientOrigins.includes(origin)) return callback(null, true);
+        return callback(new Error(`CORS blocked for origin: ${origin}`));
+      },
+    }),
+  );
   app.use(express.json());
 
   app.get("/api/health", (_req, res) => {

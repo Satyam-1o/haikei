@@ -19,8 +19,10 @@ export async function getWallpaper(id: string): Promise<Wallpaper> {
   return apiGet<Wallpaper>(`/api/wallpapers/${encodeURIComponent(id)}`);
 }
 
+const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined)?.replace(/\/$/, "") || "";
+
 export function getDownloadUrl(id: string): string {
-  return `/api/wallpapers/${encodeURIComponent(id)}/download`;
+  return `${API_BASE}/api/wallpapers/${encodeURIComponent(id)}/download`;
 }
 
 export async function getPersonalWallpapers(params: { type?: "desktop" | "mobile" | "all"; page?: number; limit?: number }): Promise<PersonalResponse> {
