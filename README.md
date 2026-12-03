@@ -15,6 +15,7 @@ Wallpaper discovery app with a Pinterest-style UI.
 - My Picks section with personal desktop/mobile wallpapers (from your Firestore links)
 - Wallpaper detail page for Wallhaven items (download, open original, metadata, tags, colors)
 - Dark/light theme
+- helo
 
 ## Project structure
 
